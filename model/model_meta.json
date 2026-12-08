@@ -1,0 +1,403 @@
+{
+  "best_model": "Random Forest",
+  "selection_rule": "highest 5-fold cross-validated R\u00b2 on the training split",
+  "features": [
+    "area",
+    "sqft",
+    "bedrooms",
+    "bathrooms"
+  ],
+  "target": "price_bdt (learned as log price)",
+  "rows": 1809,
+  "train_rows": 1447,
+  "test_rows": 362,
+  "models": [
+    {
+      "model": "Linear Regression",
+      "cv_r2_mean": 0.8297257795,
+      "cv_r2_std": 0.033165243,
+      "train_r2": 0.845271646,
+      "test_r2": 0.7914643106,
+      "test_mae_bdt": 3204337.612425483,
+      "test_mape": 0.2150362095,
+      "best_params": {},
+      "train_seconds": 0.2,
+      "predict_ms_one_row": 5.1
+    },
+    {
+      "model": "Decision Tree",
+      "cv_r2_mean": 0.8048614859,
+      "cv_r2_std": 0.0442025611,
+      "train_r2": 0.8857848716,
+      "test_r2": 0.7778280135,
+      "test_mae_bdt": 3691463.9294810295,
+      "test_mape": 0.2568051289,
+      "best_params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      },
+      "train_seconds": 2.6,
+      "predict_ms_one_row": 5.6
+    },
+    {
+      "model": "Random Forest",
+      "cv_r2_mean": 0.8483731719,
+      "cv_r2_std": 0.0224001686,
+      "train_r2": 0.9541593736,
+      "test_r2": 0.8434599944,
+      "test_mae_bdt": 3185107.36840857,
+      "test_mape": 0.2343497512,
+      "best_params": {
+        "max_depth": 12,
+        "max_features": 0.5,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "train_seconds": 118.2,
+      "predict_ms_one_row": 48.1
+    }
+  ],
+  "supported_cities": [
+    "Dhaka"
+  ],
+  "locations": [
+    {
+      "city": "Dhaka",
+      "area": "Adabor",
+      "listings": 29,
+      "median_price_per_sqft": 5422.0,
+      "median_price_bdt": 6509000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Aftabnagar",
+      "listings": 43,
+      "median_price_per_sqft": 8000.0,
+      "median_price_bdt": 11288000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Badda",
+      "listings": 96,
+      "median_price_per_sqft": 5658.0,
+      "median_price_bdt": 6682500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Banani",
+      "listings": 8,
+      "median_price_per_sqft": 14060.0,
+      "median_price_bdt": 37764050.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Banashree",
+      "listings": 178,
+      "median_price_per_sqft": 5500.0,
+      "median_price_bdt": 6707500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Banglamotor",
+      "listings": 5,
+      "median_price_per_sqft": 10563.0,
+      "median_price_bdt": 15000014.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Baridhara",
+      "listings": 44,
+      "median_price_per_sqft": 10500.0,
+      "median_price_bdt": 26480000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Basabo",
+      "listings": 7,
+      "median_price_per_sqft": 5825.0,
+      "median_price_bdt": 5999750.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Bashundhara RA",
+      "listings": 225,
+      "median_price_per_sqft": 7778.0,
+      "median_price_bdt": 13400000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Cantonment",
+      "listings": 20,
+      "median_price_per_sqft": 5667.0,
+      "median_price_bdt": 7321700.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "DOHS Mirpur",
+      "listings": 27,
+      "median_price_per_sqft": 7857.0,
+      "median_price_bdt": 10999800.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "DOHS Mohakhali",
+      "listings": 28,
+      "median_price_per_sqft": 16500.0,
+      "median_price_bdt": 37300050.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Daskhinkhan",
+      "listings": 30,
+      "median_price_per_sqft": 4200.0,
+      "median_price_bdt": 4975000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Dhanmondi",
+      "listings": 124,
+      "median_price_per_sqft": 10000.0,
+      "median_price_bdt": 14586810.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Farmgate",
+      "listings": 13,
+      "median_price_per_sqft": 8000.0,
+      "median_price_bdt": 10920000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Gulshan 1",
+      "listings": 26,
+      "median_price_per_sqft": 15084.0,
+      "median_price_bdt": 46498152.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Gulshan 2",
+      "listings": 29,
+      "median_price_per_sqft": 20000.0,
+      "median_price_bdt": 65000300.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Jatrabari",
+      "listings": 8,
+      "median_price_per_sqft": 7500.0,
+      "median_price_bdt": 11362500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Kafrul",
+      "listings": 52,
+      "median_price_per_sqft": 5000.0,
+      "median_price_bdt": 5601500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Kalabagan",
+      "listings": 20,
+      "median_price_per_sqft": 8758.0,
+      "median_price_bdt": 13499582.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Kallaynpur",
+      "listings": 17,
+      "median_price_per_sqft": 5578.0,
+      "median_price_bdt": 6693600.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Keraniganj",
+      "listings": 9,
+      "median_price_per_sqft": 3500.0,
+      "median_price_bdt": 3900000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Khilgaon",
+      "listings": 24,
+      "median_price_per_sqft": 4825.0,
+      "median_price_bdt": 5374875.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Khilkhet",
+      "listings": 7,
+      "median_price_per_sqft": 5000.0,
+      "median_price_bdt": 8500000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Lalmatia",
+      "listings": 6,
+      "median_price_per_sqft": 11156.0,
+      "median_price_bdt": 13250050.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Malibagh",
+      "listings": 15,
+      "median_price_per_sqft": 7000.0,
+      "median_price_bdt": 9425000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Mirpur",
+      "listings": 230,
+      "median_price_per_sqft": 5456.0,
+      "median_price_bdt": 6553500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Moghbazar",
+      "listings": 27,
+      "median_price_per_sqft": 7300.0,
+      "median_price_bdt": 10999750.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Mohakhali",
+      "listings": 7,
+      "median_price_per_sqft": 9500.0,
+      "median_price_bdt": 12500000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Mohammadpur",
+      "listings": 168,
+      "median_price_per_sqft": 6000.0,
+      "median_price_bdt": 7000100.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Motijheel",
+      "listings": 15,
+      "median_price_per_sqft": 6400.0,
+      "median_price_bdt": 6500000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "New Market",
+      "listings": 8,
+      "median_price_per_sqft": 5650.0,
+      "median_price_bdt": 8371250.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Niketan",
+      "listings": 6,
+      "median_price_per_sqft": 11980.0,
+      "median_price_bdt": 15750500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Nikunja",
+      "listings": 5,
+      "median_price_per_sqft": 6900.0,
+      "median_price_bdt": 7437500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Pallabi",
+      "listings": 25,
+      "median_price_per_sqft": 6500.0,
+      "median_price_bdt": 9000000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Paltan",
+      "listings": 21,
+      "median_price_per_sqft": 7500.0,
+      "median_price_bdt": 10037500.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Ramna",
+      "listings": 28,
+      "median_price_per_sqft": 8900.0,
+      "median_price_bdt": 15916000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Rampura",
+      "listings": 69,
+      "median_price_per_sqft": 5000.0,
+      "median_price_bdt": 6099720.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Rupnagar",
+      "listings": 6,
+      "median_price_per_sqft": 4685.0,
+      "median_price_bdt": 5200450.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Shahjahanpur",
+      "listings": 5,
+      "median_price_per_sqft": 8000.0,
+      "median_price_bdt": 15000000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Sher E Bangla Nagar",
+      "listings": 7,
+      "median_price_per_sqft": 6200.0,
+      "median_price_bdt": 6600000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Shyamoli",
+      "listings": 11,
+      "median_price_per_sqft": 6134.0,
+      "median_price_bdt": 7499700.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Tejgaon",
+      "listings": 13,
+      "median_price_per_sqft": 6000.0,
+      "median_price_bdt": 7000800.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Uttara East",
+      "listings": 12,
+      "median_price_per_sqft": 9650.0,
+      "median_price_bdt": 20082650.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Uttara West",
+      "listings": 46,
+      "median_price_per_sqft": 9800.0,
+      "median_price_bdt": 15225000.0
+    },
+    {
+      "city": "Dhaka",
+      "area": "Vatara",
+      "listings": 10,
+      "median_price_per_sqft": 6147.0,
+      "median_price_bdt": 7935000.0
+    }
+  ],
+  "input_ranges": {
+    "sqft": [
+      360,
+      7000
+    ],
+    "bedrooms": [
+      1,
+      6
+    ],
+    "bathrooms": [
+      1,
+      8
+    ]
+  },
+  "sklearn_version": "1.9.1",
+  "trained_at_utc": "2026-12-06 05:31:33"
+}

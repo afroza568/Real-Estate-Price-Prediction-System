@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area Price Guide · BD Property Valuation</title>
+  <meta name="description" content="Explore average apartment prices per square foot across neighborhoods in Bangladesh.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4f2e6'/%3E%3Cpath d='M7 16 16 8l9 8v9H19v-6h-6v6H7z' fill='%233b8b57'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌂</span> BD Property Valuation</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Estimate Price</a>
+      <a href="properties.html">Properties</a>
+      <a href="post-property.html">Post Ad</a>
+      <a href="areas.html">Area Guide</a>
+      <a href="about.html">About Us</a>
+    </nav>
+    <span class="api-pill" id="api-status">Checking status…</span>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head">
+  <h1>Neighborhood Price Guide</h1>
+  <p class="lede">Explore typical apartment prices across covered neighborhoods. Search, sort, or select an area to calculate your property's value.</p>
+</div>
+<div class="card">
+  <div class="row-2" style="align-items:end">
+    <div class="field" style="margin:0"><label for="area-search">Search Neighborhood</label><input class="search" id="area-search" placeholder="e.g. Gulshan, Uttara, Mirpur"></div>
+    <p class="hint" id="area-count" style="margin:0 0 12px;text-align:right"></p>
+  </div>
+  <div class="table-wrap" style="margin-top:16px">
+    <table id="areas-table">
+      <thead><tr>
+        <th class="sortable" data-key="area">Area ↕</th><th>City</th>
+        <th class="sortable num" data-key="listings">Properties Analyzed ↕</th>
+        <th class="sortable num" data-key="median_price_per_sqft">Avg. ৳/sqft ↕</th>
+        <th>Price Category</th>
+        <th class="sortable num" data-key="median_price_bdt">Typical Price ↕</th><th></th>
+      </tr></thead>
+      <tbody><tr><td colspan="7" class="muted">Loading neighborhood market data…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 BD Property Valuation · All rights reserved.</span>
+    <span>Market insights powered by recent real estate trends across Bangladesh.</span>
+    <span>Note: Estimates are for informational purposes and do not replace a formal legal appraisal.</span>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/common.js" defer></script>
+<script src="js/areas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Property Ad · BD Property Valuation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4f2e6'/%3E%3Cpath d='M7 16 16 8l9 8v9H19v-6h-6v6H7z' fill='%233b8b57'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌂</span> BD Property Valuation</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Estimate Price</a>
+      <a href="properties.html">Properties</a>
+      <a href="post-property.html">Post Ad</a>
+      <a href="areas.html">Area Guide</a>
+      <a href="about.html">About Us</a>
+    </nav>
+    <span class="api-pill" id="api-status">Checking status…</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <h1>Sell Your Property</h1>
+    <p class="lede">Owners and brokers can list apartments for sale. Reach genuine buyers across Bangladesh.</p>
+  </div>
+
+  <div class="grid-form">
+    <form class="card" id="post-ad-form" enctype="multipart/form-data">
+      <div class="field">
+        <label for="ad-title">Ad Title *</label>
+        <input id="ad-title" name="title" type="text" placeholder="e.g. Modern 3 Bed Apartment in Uttara Sector 7" required>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ad-city">City *</label>
+          <select id="ad-city" name="city" required><option value="">Loading…</option></select>
+        </div>
+        <div class="field">
+          <label for="ad-location">Area / Neighborhood *</label>
+          <input id="ad-location" name="location" list="area-datalist" placeholder="e.g. Uttara, Dhanmondi" required>
+          <datalist id="area-datalist"></datalist>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ad-sqft">Size (sqft) *</label>
+          <input id="ad-sqft" name="sqft" type="number" min="300" max="10000" placeholder="e.g. 1350" required>
+        </div>
+        <div class="field">
+          <label for="ad-price">Asking Price (BDT) *</label>
+          <input id="ad-price" name="asking_price" type="number" min="500000" placeholder="e.g. 12500000" required>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ad-bed">Bedrooms *</label>
+          <input id="ad-bed" name="bedrooms" type="number" min="1" max="8" placeholder="e.g. 3" required>
+        </div>
+        <div class="field">
+          <label for="ad-bath">Bathrooms *</label>
+          <input id="ad-bath" name="bathrooms" type="number" min="1" max="8" placeholder="e.g. 3" required>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ad-seller">Your Name *</label>
+          <input id="ad-seller" name="seller_name" type="text" placeholder="Full Name" required>
+        </div>
+        <div class="field">
+          <label for="ad-phone">Phone / WhatsApp *</label>
+          <input id="ad-phone" name="phone" type="tel" placeholder="e.g. 017XXXXXXXX" required>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ad-role">Posted By *</label>
+          <select id="ad-role" name="role">
+            <option value="Owner">Property Owner</option>
+            <option value="Broker">Real Estate Broker / Agent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ad-image">Apartment Photo (Optional)</label>
+          <input id="ad-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ad-desc">Additional Details (Optional)</label>
+        <textarea id="ad-desc" name="description" rows="3" placeholder="Floor level, parking, lift, gas connection, handover status..." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"></textarea>
+      </div>
+            <div class="field">
+        <label for="ad-pin">Secret PIN (To delete ad later) *</label>
+        <input id="ad-pin" name="delete_pin" type="password" inputmode="numeric" minlength="4" maxlength="6" placeholder="e.g. 1234 (Remember this PIN)" required>
+      </div>
+
+
+      <button class="btn btn-primary btn-block" id="submit-ad-btn" type="submit">Publish Property Ad</button>
+      <div id="ad-feedback" style="margin-top:14px;"></div>
+    </form>
+
+    <div>
+      <div class="card">
+        <h3>Smart Price Helper</h3>
+        <p class="muted">Not sure what price to ask? Enter your City, Area, Size, Bedrooms, and Bathrooms on the left, then click below to check the estimated market price.</p>
+        <button class="btn btn-block" id="check-fair-price" type="button" style="background:#e4f2e6; color:#1e4620; border:1px solid #3b8b57; font-weight:600;">Check Estimated Market Value</button>
+        <div id="fair-price-result" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 BD Property Valuation · All rights reserved.</span>
+    <span>Market insights powered by recent real estate trends across Bangladesh.</span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/common.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const citySel = $("#ad-city");
+  const datalist = $("#area-datalist");
+  const r = await api("/locations");
+  if (r.ok) {
+    citySel.innerHTML = `<option value="">Select City</option>` + r.data.cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    if (r.data.cities.length === 1) citySel.value = r.data.cities[0];
+    datalist.innerHTML = r.data.locations.map(l => `<option value="${escapeHtml(l.area)}">`).join("");
+  }
+
+  // Smart Price Helper button
+  $("#check-fair-price").addEventListener("click", async () => {
+    const box = $("#fair-price-result");
+    const payload = {
+      city: citySel.value,
+      location: $("#ad-location").value.trim(),
+      sqft: Number($("#ad-sqft").value),
+      bedrooms: Number($("#ad-bed").value),
+      bathrooms: Number($("#ad-bath").value)
+    };
+    box.innerHTML = `<p class="muted">Calculating…</p>`;
+    const res = await api("/predict", { method: "POST", body: JSON.stringify(payload) });
+    if (!res.ok) {
+      box.innerHTML = `<div class="alert alert-error">${escapeHtml(res.data.error || "Please fill City, Area, Size, Bed & Bath first.")}</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <div style="padding:12px; background:#f8faf9; border-radius:8px; border:1px solid #cbd5e1;">
+        <small class="muted">Suggested Market Value:</small>
+        <div style="font-size:1.4rem; font-weight:700; color:#2b6cb0;">${taka(res.data.estimated_price_bdt)}</div>
+        <small class="muted">≈ ${inWords(res.data.estimated_price_bdt)} taka (৳${groupBD(res.data.price_per_sqft_bdt)}/sqft)</small>
+      </div>`;
+  });
+
+  // Form Submission
+  $("#post-ad-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = $("#submit-ad-btn");
+    const fb = $("#ad-feedback");
+    btn.disabled = true;
+    btn.textContent = "Publishing…";
+    fb.innerHTML = "";
+
+    const formData = new FormData(e.target);
+    try {
+      const res = await fetch((window.API_BASE || "") + "/api/listings", {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      btn.disabled = false;
+      btn.textContent = "Publish Property Ad";
+      if (!res.ok) {
+        fb.innerHTML = `<div class="alert alert-error">${escapeHtml(data.error || "Failed to post ad.")}</div>`;
+        return;
+      }
+      fb.innerHTML = `<div style="padding:12px; background:#e4f2e6; color:#1e4620; border-radius:6px; font-weight:600;">✓ Property listed successfully! Redirecting to listings…</div>`;
+      setTimeout(() => { location.href = "properties.html"; }, 1200);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Publish Property Ad";
+      fb.innerHTML = `<div class="alert alert-error">Network error. Make sure the server is running.</div>`;
+    }
+  });
+});
+</script>
+</body>
+</html>

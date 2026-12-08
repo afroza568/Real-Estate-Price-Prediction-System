@@ -1,0 +1,66 @@
+{
+  "source": "https://pbazaar.com/en/apartment-for-sale",
+  "input_file": "data/raw/raw_data.xlsx",
+  "collected_at_utc": "2026-12-02 18:14:34",
+  "raw_rows": 2211,
+  "clean_rows": 1809,
+  "areas": 46,
+  "cities": [
+    "Dhaka"
+  ],
+  "steps": [
+    {
+      "step": "raw rows",
+      "removed": 0,
+      "remaining": 2211
+    },
+    {
+      "step": "price is 'Negotiable' / missing",
+      "removed": 179,
+      "remaining": 2032
+    },
+    {
+      "step": "not an apartment (independent house)",
+      "removed": 2,
+      "remaining": 2030
+    },
+    {
+      "step": "missing size / rooms",
+      "removed": 0,
+      "remaining": 2030
+    },
+    {
+      "step": "size outside 300-10000 sqft",
+      "removed": 20,
+      "remaining": 2010
+    },
+    {
+      "step": "bedrooms/bathrooms outside 1-8",
+      "removed": 3,
+      "remaining": 2007
+    },
+    {
+      "step": "price per sqft outside 2,000-60,000 BDT",
+      "removed": 19,
+      "remaining": 1988
+    },
+    {
+      "step": "duplicate listing (same area, size, rooms, price)",
+      "removed": 78,
+      "remaining": 1910
+    },
+    {
+      "step": "outlier price per sqft (IQR within area)",
+      "removed": 52,
+      "remaining": 1858
+    },
+    {
+      "step": "area has fewer than 5 listings (unsupported)",
+      "removed": 49,
+      "remaining": 1809
+    }
+  ],
+  "price_skew_raw": 3.5329441679498106,
+  "price_skew_log": 0.813889268326889,
+  "generated_at_utc": "2026-12-06 05:41:00"
+}

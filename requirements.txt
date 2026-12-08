@@ -1,0 +1,12 @@
+# --- app (what the live server needs) ---
+flask>=3.0
+gunicorn>=22.0 ; platform_system != "Windows"
+scikit-learn>=1.5         # if your version differs from the saved model, it retrains itself (~10 s)
+numpy>=2.0
+pandas>=2.2
+joblib>=1.4
+# --- data collection, notebooks, training ---
+openpyxl>=3.1
+requests>=2.31
+beautifulsoup4>=4.12
+matplotlib>=3.8

@@ -2,7 +2,7 @@
 
 An intelligent, full-stack real estate price estimation and property listing platform tailored for Bangladesh. Powered by Machine Learning (**Random Forest Regressor**), the system provides instant apartment market valuations in BDT alongside a peer-to-peer marketplace where owners and brokers can list and manage properties for sale.
 
-🌐 **Live Demo:** [https://onrender.com](https://onrender.com)
+🌐 **Live Demo:** [https://bd-property-valuation.onrender.com]
 
 ---
 
